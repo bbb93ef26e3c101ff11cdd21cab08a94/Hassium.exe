@@ -1,5 +1,5 @@
 #include "hassium.h"
-
+/* thanks wipet*/
 VOID 
 WINAPI
 ExecuteAudioSequence(
@@ -13,12 +13,9 @@ ExecuteAudioSequence(
 	WAVEHDR waveHdr = { (PCHAR)psSamples, nSampleCount * 2, 0, 0, 0, 0, NULL, 0 };
 	HWAVEOUT hWaveOut;
 	waveOutOpen(&hWaveOut, WAVE_MAPPER, &waveFormat, 0, 0, 0);
-
 	pAudioSequence(nSamplesPerSec, nSampleCount, psSamples);
-
 	waveOutPrepareHeader(hWaveOut, &waveHdr, sizeof(waveHdr));
 	waveOutWrite(hWaveOut, &waveHdr, sizeof(waveHdr));
-
 	Sleep(nSampleCount * 1000 / nSamplesPerSec);
 
 	while (!(waveHdr.dwFlags & WHDR_DONE)) {
